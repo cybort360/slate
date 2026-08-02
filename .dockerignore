@@ -1,0 +1,11 @@
+.env
+.git
+.github
+.local-storage
+backend/.venv
+backend/__pycache__
+frontend/.next
+frontend/node_modules
+node_modules
+*.pyc
+*.tsbuildinfo

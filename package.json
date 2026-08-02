@@ -1,0 +1,27 @@
+{
+  "name": "slate",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev:backend & npm run dev:frontend",
+    "dev:frontend": "set -a; [ -f .env ] && . ./.env; set +a; npm --workspace frontend run dev",
+    "dev:backend": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "set -a; [ -f .env ] && . ./.env; set +a; npm --workspace frontend run build",
+    "typecheck": "set -a; [ -f .env ] && . ./.env; set +a; npm --workspace frontend run typecheck",
+    "check:backend": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -B backend/check.py",
+    "test:backend": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -m pytest backend/tests",
+    "test:frontend": "node frontend/tests/ui-smoke.mjs",
+    "test": "npm run test:backend && npm run test:frontend",
+    "check": "npm run typecheck && npm run build && npm run check:backend",
+    "install:backend": "python3 -m venv backend/.venv && backend/.venv/bin/python -m pip install -r backend/requirements.txt",
+    "db:migrate": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -m alembic upgrade head",
+    "db:revision": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -m alembic revision --autogenerate -m",
+    "db:stamp": "set -a; [ -f .env ] && . ./.env; set +a; backend/.venv/bin/python -m alembic stamp head"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.4.0"
+  }
+}

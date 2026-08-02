@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-28T20:07:52Z",
+  "title": "Design System: Slate",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "India Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "carmine": {
+        "role": "accent",
+        "displayName": "Carmine Annotation",
+        "canonical": "#b01f2e",
+        "tonalRamp": ["#4a0a12", "#6b101b", "#8a1624", "#b01f2e", "#c94a56", "#dc828a", "#ecb9be", "#f9e8ea"]
+      },
+      "bond": {
+        "role": "neutral",
+        "displayName": "White Bond",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#c8cfd8", "#d3d8df", "#dee2e8", "#e5e7eb", "#edeef1", "#f3f2ee", "#fbfaf5", "#ffffff"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Drafting Rule Gray",
+        "canonical": "#7a8694",
+        "tonalRamp": ["#3d4550", "#4d5663", "#5e6a78", "#7a8694", "#98a2ad", "#b6bdc6", "#d3d8df", "#eef0f3"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Invention titles and hero statements; always uppercase spaced caps." },
+      "figure-label": { "displayName": "Figure Label", "purpose": "FIG. N headings for every major section; numeral may take carmine." },
+      "body": { "displayName": "Specification", "purpose": "The roman text of the specification; max ~68ch, left-aligned." },
+      "data": { "displayName": "Record Data", "purpose": "Hashes, storage keys, IDs, dates, sheet numbers." },
+      "label": { "displayName": "Field Label", "purpose": "Field labels, dt elements, spec rows." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ink-cut", "value": "background-color 120ms steps(2, end), color 120ms steps(2, end)", "purpose": "State changes snap like a stamp; no soft easings on hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "560px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid india-ink chamfered action; hover stamps it carmine. The sheet's one loud gesture.",
+      "html": "<button class=\"ds-btn-primary\">GENERATE PACK</button>",
+      "css": ".ds-btn-primary { font-family: 'Spectral', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: #0f172a; color: #ffffff; border: none; padding: 12px 26px; cursor: pointer; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); transition: background-color 120ms steps(2, end); } .ds-btn-primary:hover { background: #b01f2e; } .ds-btn-primary:focus-visible { outline: 2px solid #b01f2e; outline-offset: 2px; } .ds-btn-primary:active { background: #8a1624; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline ink enclosure for subordinate actions; faint 45° hatch on hover.",
+      "html": "<button class=\"ds-btn-secondary\">VIEW MANIFEST</button>",
+      "css": ".ds-btn-secondary { font-family: 'Spectral', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: #ffffff; color: #0f172a; border: 1px solid #0f172a; padding: 12px 26px; cursor: pointer; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); transition: background-color 120ms steps(2, end); } .ds-btn-secondary:hover { background: repeating-linear-gradient(45deg, rgba(15,23,42,0.08) 0 1px, #ffffff 1px 6px); } .ds-btn-secondary:focus-visible { outline: 2px solid #b01f2e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-stable",
+      "description": "State as patent-office stamps: ink outline for stable, carmine for examination/failure, hatch fill for granted.",
+      "html": "<span class=\"ds-stamp\">DRAFT</span> <span class=\"ds-stamp ds-stamp-exam\">EXAMINATION</span> <span class=\"ds-stamp ds-stamp-granted\">VERIFIED</span>",
+      "css": ".ds-stamp { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #0f172a; background: #ffffff; border: 1px solid #0f172a; padding: 4px 10px; clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); } .ds-stamp-exam { color: #b01f2e; border-color: #b01f2e; } .ds-stamp-granted { color: #0f172a; border-color: #0f172a; background: repeating-linear-gradient(45deg, rgba(15,23,42,0.18) 0 1px, #ffffff 1px 6px); }"
+    },
+    {
+      "name": "Verification Seal",
+      "kind": "custom",
+      "refersTo": "verify-seal",
+      "description": "The only circle in the system — a double-ringed VERIFIED seal, rotated like wet ink over the verification summary.",
+      "html": "<div class=\"ds-seal-wrap\"><p class=\"ds-seal-text\">Manifest verified. 14 of 14 assets match their recorded SHA-256 digests.</p><div class=\"ds-seal\"><span class=\"ds-seal-word\">VERIFIED</span><span class=\"ds-seal-date\">2026-07-28</span></div></div>",
+      "css": ".ds-seal-wrap { position: relative; border: 1px solid #0f172a; background: #ffffff; padding: 20px 104px 20px 20px; } .ds-seal-text { font-family: 'Spectral', Georgia, serif; font-size: 14px; line-height: 1.6; color: #0f172a; margin: 0; } .ds-seal { position: absolute; top: 12px; right: 12px; width: 84px; height: 84px; border-radius: 50%; border: 2px solid #0f172a; outline: 1px solid #0f172a; outline-offset: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate(-7deg); background: #ffffff; } .ds-seal-word { font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #0f172a; } .ds-seal-date { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #55677c; }"
+    },
+    {
+      "name": "Pack Tabs",
+      "kind": "nav",
+      "refersTo": "pack-tabs",
+      "description": "Version sections as tabbed figure plates; the active tab is solid ink, inactive are hairline enclosures.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">SHOT LIST</button><button class=\"ds-tab\">STORYBOARD</button><button class=\"ds-tab\">MANIFEST</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 8px; } .ds-tab { font-family: 'Spectral', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: #ffffff; color: #0f172a; border: 1px solid #0f172a; padding: 8px 16px; cursor: pointer; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%, 0 5px); transition: background-color 120ms steps(2, end), color 120ms steps(2, end); } .ds-tab:hover { background: repeating-linear-gradient(45deg, rgba(15,23,42,0.08) 0 1px, #ffffff 1px 6px); } .ds-tab-active, .ds-tab-active:hover { background: #0f172a; color: #ffffff; } .ds-tab:focus-visible { outline: 2px solid #b01f2e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Spec Terminal",
+      "kind": "card",
+      "refersTo": "spec-terminal",
+      "description": "Manifest and CLI readout as a ruled specification block — mono on bond, hatch header bar, no dark inversion.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-bar\">FIG. 4 — VERIFIED MANIFEST</div><pre class=\"ds-term-body\">$ slate verify rain-at-terminal-9\nassets    14/14 digests match\nmanifest  sha256:9f2c…e41a\nstatus    VERIFIED</pre></div>",
+      "css": ".ds-term { border: 1.5px solid #0f172a; background: #ffffff; } .ds-term-bar { font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0f172a; padding: 8px 14px; border-bottom: 1px solid #0f172a; background: repeating-linear-gradient(45deg, rgba(15,23,42,0.14) 0 1px, #ffffff 1px 6px); } .ds-term-body { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #0f172a; background: #fbfaf5; margin: 0; padding: 14px; white-space: pre-wrap; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labeled ruled cell: Spectral spaced-cap label, hairline enclosure, carmine focus ring, muted placeholder.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">PROJECT TITLE</span><input class=\"ds-field-input\" type=\"text\" placeholder=\"Rain at Terminal 9\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; font-family: 'Spectral', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #334155; margin-bottom: 6px; } .ds-field-input { width: 100%; font-family: 'Spectral', Georgia, serif; font-size: 15px; color: #0f172a; background: #ffffff; border: 1px solid #7a8694; padding: 10px 12px; } .ds-field-input::placeholder { color: #55677c; } .ds-field-input:focus { outline: 2px solid #b01f2e; outline-offset: 1px; border-color: #0f172a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Granted Drawing Sheet",
+    "overview": "Slate's interface is a utility patent drawing sheet: india-ink line on white bond inside a single ruled border. The product's truth — versioned, hash-verified production packs with provenance — is this world's native act. Every asset is a numbered figure (FIG. 1, FIG. 2…), reference numerals tie parts to their manifest entries by leader lines, hatching stands in for material, verification is a dated seal, and carmine annotation ink is reserved for what is under examination.\n\nThe system is anti-dark-mode, anti-neon, anti-glow. Depth comes from line weight and hatch density, never shadow or blur. Density is high and deliberate — a sheet is meant to be read closely — but hierarchy is ruthless: sheet head, figure, specification.",
+    "keyCharacteristics": [
+      "White bond ground, india-ink hairlines, one carmine annotation ink",
+      "Chamfered (clipped-corner) enclosures, never rounded rectangles",
+      "45° section hatch as the only fill language besides solid ink",
+      "Spaced engraved caps for titles; FIG. numerals head every major section",
+      "Stamps and seals carry state: DRAFT, EXAMINATION, VERIFIED, APPROVED, PUBLISHED"
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Only two saturated marks exist: ink and carmine. Status green/purple/blue from the old UI are gone — pass/fail and progress read through stamp language and hatch, with carmine reserved for examination and failure.", "section": "colors" },
+      { "name": "The Spaced Caps Rule", "body": "Any text set in Cinzel is uppercase with letter-spacing ≥ 0.08em. Mixed-case Cinzel is off-world.", "section": "typography" },
+      { "name": "The Flat Sheet Rule", "body": "A drop shadow anywhere is a defect. Layers are conveyed by enclosure and rule weight only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do head every major section with a FIG. numeral and spaced-cap title.",
+      "Do render state as stamps (outline for stable, carmine for examination/failure, filled seal for verified/approved).",
+      "Do tie callouts to their subject with leader lines ending in a small open circle.",
+      "Do date and number sheets (SHEET U·01, VERSION 2, ISO dates) — the record is the aesthetic."
+    ],
+    "donts": [
+      "Don't use rounded corners, gradients, glows, glass, or shadows — the sheet is flat ink on bond.",
+      "Don't use carmine decoratively; it means \"under examination\" or \"failed\".",
+      "Don't center body text; the specification is left-aligned and ruled.",
+      "Don't invent imagery outside the line-engraving language: hatching, stipple, leader lines, schematic figures."
+    ]
+  }
+}
