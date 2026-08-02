@@ -1,3 +1,4 @@
+import path from "path";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -20,6 +21,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  webpack: (config) => {
+    // Mirror the tsconfig "@/*" -> "./*" path alias for the Webpack resolver,
+    // which does not always pick up TypeScript paths automatically.
+    config.resolve.alias["@"] = path.resolve(__dirname);
+    return config;
+  },
   async headers() {
     return [
       {
