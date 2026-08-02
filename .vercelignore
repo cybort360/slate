@@ -1,0 +1,14 @@
+node_modules/
+.next/
+frontend/.next/
+frontend/node_modules/
+backend/.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.env
+.local-storage/
+.tools/
+slate.db
+.pytest_cache/
+.vercel/

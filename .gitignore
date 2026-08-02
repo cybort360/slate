@@ -12,3 +12,4 @@ __pycache__/
 .tools/
 slate.db
 .pytest_cache/
+.vercel/
