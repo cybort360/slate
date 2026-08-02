@@ -30,4 +30,4 @@ services:
           name: slate-db
           property: connectionString
       - key: FRONTEND_ORIGIN
-        sync: false
+        value: https://frontend-octanes-projects.vercel.app
