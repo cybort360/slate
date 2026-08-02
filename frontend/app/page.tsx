@@ -15,7 +15,7 @@ type ApiState =
   | { kind: "offline"; message: string };
 
 const apiBaseUrl =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 
 export default function Home() {
   const [apiState, setApiState] = useState<ApiState>({ kind: "loading" });

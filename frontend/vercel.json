@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://slate-api-xupi.onrender.com/api/:path*" },
+    { "source": "/local-assets/:path*", "destination": "https://slate-api-xupi.onrender.com/local-assets/:path*" },
+    { "source": "/health", "destination": "https://slate-api-xupi.onrender.com/health" }
+  ]
+}
