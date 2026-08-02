@@ -21,6 +21,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingRoot: __dirname,
   webpack: (config) => {
     // Mirror the tsconfig "@/*" -> "./*" path alias for the Webpack resolver,
     // which does not always pick up TypeScript paths automatically.
